@@ -12,6 +12,13 @@ const router = Router();
 
 const VALID_PRIORITIES = ["low", "medium", "high"];
 
+router.get("/health", (_req: Request, res: Response) => {
+  res.json({
+    status: "ok",
+    uptime: process.uptime(),
+  });
+});
+
 router.get("/tasks", (_req: Request, res: Response) => {
   res.json(getAllTasks());
 });
